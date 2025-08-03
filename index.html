@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hassu Bhai</title>
+  <style>
+    /* CSS for Hassu Bhai webpage with animations */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      animation: fadeIn 1.5s ease;
+    }
+
+    #search-bar {
+      padding: 10px;
+      width: 250px;
+      margin: 15px auto;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      transition: width 0.4s ease;
+    }
+
+    #search-bar:focus {
+      width: 300px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #ff9800;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #ff5722;
+      transform: scale(1.05);
+    }
+
+    .cart {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      font-size: 1.5em;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    .cart:hover {
+      color: #ff5722;
+    }
+
+    nav {
+      background-color: #333;
+    }
+
+    nav ul {
+      list-style-type: none;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2em;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff5722;
+    }
+
+    .product-section {
+      padding: 50px 20px;
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    .product-section h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .product {
+      display: inline-block;
+      width: 200px;
+      margin: 15px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+      animation: slideUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .product:hover {
+      transform: translateY(-10px);
+      border-color: #4CAF50;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .product img:hover {
+      transform: scale(1.1);
+    }
+
+    .product h3 {
+      font-size: 1.5em;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .product p {
+      font-size: 1.2em;
+      color: #777;
+    }
+
+    .product button {
+      margin-top: 10px;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    footer p {
+      font-size: 1em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+
+      .product-section {
+        padding: 20px;
+      }
+
+      .product {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- header section -->
+  <header>
+    <h1>Our Best Products</h1>
+    <input type="text" placeholder="Search for Products..." id="search-bar">
+    <button onclick="searchProduct()">Search</button>
+    <div class="cart">
+      <span>🛒 Cart</span>
+    </div>
+  </header>
+
+  <!-- Navigation section -->
+  <nav>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Fashion</a></li>
+      <li><a href="#">Books</a></li>
+      <li><a href="#">Contacts</a></li>
+    </ul>
+  </nav>
+
+  <!-- Product listing section -->
+  <section class="product-section">
+    <h2>Featured Products</h2>
+    <div class="products">
+      <div class="product">
+        <img src="./images/product1.jpg.jpg" alt="Product 1">
+        <h3>Product 1</h3>
+        <p>$100.00 Only</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="./images/product2.jpg.jpg" alt="Product 2">
+        <h3>Product 2</h3>
+        <p>$500.00 Only</p>
+        <button>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer section -->
+  <footer>
+    <p>&copy; 2024 Our Best Products. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function searchProduct() {
+      alert("Searching for Product...");
+    }
+  </script>
+</body>
+</html>
